@@ -14,11 +14,14 @@ cask "i-see-logic-pro" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :tahoe"
+  # The bundle itself runs from Sonoma on, so the cask follows the bundle. Logic Pro 13 and
+  # macOS 26 are what the app was tested with; the caveats repeat that.
+  depends_on macos: ">= :sonoma"
 
   app "I See Logic Pro.app"
 
   caveats <<~EOS
+    The app needs Logic Pro 13.0 (build 7801) and macOS 26 or later; macOS 27.3 works.
     Apple has not notarized this app. Open it once with a right-click on the app
     and "Open", or run:
       xattr -dr com.apple.quarantine "#{appdir}/I See Logic Pro.app"
