@@ -6,6 +6,7 @@ Small casks that are not in Homebrew/homebrew-cask.
 
 ```sh
 brew tap suilui1/tap
+brew trust suilui1/tap                       # Homebrew verlangt das für fremde Taps
 brew install --cask i-see-logic-pro
 brew install --cask jamman-card-tool
 brew install --cask text-schwaerzen-plus
