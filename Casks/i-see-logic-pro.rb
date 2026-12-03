@@ -26,5 +26,9 @@ cask "i-see-logic-pro" do
       xattr -dr com.apple.quarantine "#{appdir}/I See Logic Pro.app"
     The README of the project explains the first start:
       https://github.com/karlingen/i-see-logic-pro#install
+
+    Liegt das Programm schon in /Programme und stammt aus einer DMG oder dem App Store, meldet
+    Homebrew beim ersten Mal »already an App«. Dann hilft:
+      brew install --cask --force i-see-logic-pro
   EOS
 end
