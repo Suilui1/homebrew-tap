@@ -18,5 +18,9 @@ cask "text-schwaerzen-plus" do
     Beim ersten Start fragt macOS nach (unbekannter Entwickler):
     Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen".
     Updates kommen über: brew upgrade --cask text-schwaerzen-plus
+
+    Liegt das Programm schon in /Programme und stammt aus einer DMG oder einem .pkg, meldet
+    Homebrew beim ersten Mal »already an App«. Dann hilft:
+      brew install --cask --force text-schwaerzen-plus
   EOS
 end
