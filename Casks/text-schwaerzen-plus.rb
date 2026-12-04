@@ -1,6 +1,6 @@
 cask "text-schwaerzen-plus" do
-  version "2.10.67"
-  sha256 "64933a58f9af9a634934c34c21ef2d294b6a7e88d4b567a4d34f15986636b417"
+  version "2.10.69"
+  sha256 "450a92a7bd0186a84cf20df894b2dd6f4535c5e8bfe3a8b3f2e371d660df8124"
 
   url "https://github.com/Suilui1/text-schwaerzen-plus/releases/download/v#{version}/Text-schwaerzen-macos.dmg"
   name "Text schwärzen Plus"
