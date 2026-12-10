@@ -12,7 +12,13 @@ cask "text-schwaerzen-plus" do
     strategy :github_latest
   end
 
-  app "Text schwärzen Plus.app"
+  on_arm do
+    app "Text schwärzen Plus (Apple Silicon).app"
+  end
+
+  on_intel do
+    app "Text schwärzen Plus (Intel).app"
+  end
 
   caveats <<~EOS
     Beim ersten Start fragt macOS nach (unbekannter Entwickler):
