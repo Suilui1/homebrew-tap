@@ -2,6 +2,13 @@ cask "text-schwaerzen-plus" do
   version "2.10.105"
   sha256 "79fa7a0f2ce9e7798cf11dcc58b33a1da5f847b12ced4457524e927e829afb55"
 
+  on_arm do
+    app "Text schwärzen Plus (Apple Silicon).app"
+  end
+  on_intel do
+    app "Text schwärzen Plus (Intel).app"
+  end
+
   url "https://github.com/Suilui1/text-schwaerzen-plus/releases/download/v#{version}/Text-schwaerzen-macos.dmg"
   name "Text schwärzen Plus"
   desc "Text in Bildern, PDFs und Textdateien unkenntlich machen"
@@ -12,16 +19,20 @@ cask "text-schwaerzen-plus" do
     strategy :github_latest
   end
 
-  on_arm do
-    app "Text schwärzen Plus (Apple Silicon).app"
-  end
+  depends_on :macos
 
-  on_intel do
-    app "Text schwärzen Plus (Intel).app"
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Text schwärzen Plus (Apple Silicon).app"],
+        must_succeed: false
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Text schwärzen Plus (Intel).app"],
+        must_succeed: false
   end
 
   caveats <<~EOS
-    Beim ersten Start fragt macOS nach (unbekannter Entwickler):
+    Die Quarantäne nach dem Download entfernt Homebrew automatisch. Sollte macOS
+    beim ersten Start dennoch nach (unbekannter Entwickler) fragen:
     Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen".
     Updates kommen über: brew upgrade --cask text-schwaerzen-plus
 
