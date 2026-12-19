@@ -12,10 +12,19 @@ cask "jamman-card-tool" do
     strategy :github_latest
   end
 
+  depends_on :macos
+
   app "JamMan Card Tool.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/JamMan Card Tool.app"],
+        must_succeed: false
+  end
+
   caveats <<~EOS
-    Beim ersten Start fragt macOS nach (unbekannter Entwickler):
+    Die Quarantäne nach dem Download entfernt Homebrew automatisch. Sollte macOS
+    beim ersten Start dennoch nach (unbekannter Entwickler) fragen:
     Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen".
     Updates kommen über: brew upgrade --cask jamman-card-tool
 
