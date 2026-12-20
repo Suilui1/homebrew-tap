@@ -1,6 +1,6 @@
 cask "jamman-card-tool" do
   version "3.145.229"
-  sha256 "b64257d240aae16f531fd641a08497ed1151c75525a99f28d8215a92510d7ac7"
+  sha256 "f52eaf18e01f7236203da2a9209da7ee390e170aa491a8f1361f9f5788f54d7a"
 
   url "https://github.com/Suilui1/jamman-card-tool/releases/download/v#{version}/JamMan-Card-Tool-macos.dmg"
   name "JamMan Card Tool"
